@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Congelados Docta | Pedidos</title>
+  <meta name="description" content="Hacé tu pedido de Congelados Docta por WhatsApp. Promos, pastas listas, panadería y postres." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.png" />
+</head>
+<body>
+  <header class="hero" role="banner">
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <div class="brand">
+        <img class="brand__logo" src="assets/logo.png" alt="Logo Congelados Docta" />
+        <div class="brand__text">
+          <h1>Congelados Docta</h1>
+          <p>Productos congelados & artesanales</p>
+        </div>
+      </div>
+
+      <div class="hero__cta">
+        <p class="pill">📍 Córdoba · ❄️ Listo para tu freezer</p>
+        <h2>Armá tu pedido en 1 minuto</h2>
+        <p>Elegí cantidades y te llevamos el pedido directo a WhatsApp.</p>
+
+        <div class="actions">
+          <a class="btn btn--primary" href="#productos">Ver productos</a>
+          <a class="btn btn--ghost" href="#pedido">Ir al carrito</a>
+        </div>
+
+        <div class="contact">
+          <div>
+            <span class="label">WhatsApp</span>
+            <a class="link" id="waLinkTop" href="#" target="_blank" rel="noopener">+54 9 351 7644189</a>
+          </div>
+          <div>
+            <span class="label">Horarios</span>
+            <span class="value">Consultá por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="notice" aria-label="Promos destacadas">
+      <div class="notice__box">
+        <h3>Promos infaltables 🔥</h3>
+        <ul>
+          <li><strong>Tartas:</strong> 4 unidades por <strong>$19.000</strong></li>
+          <li><strong>Empanadas:</strong> 24 unidades surtidas por <strong>$24.000</strong></li>
+          <li><strong>Canastitas:</strong> 24 unidades surtidas por <strong>$25.000</strong></li>
+        </ul>
+        <p class="muted">*Precios orientativos. Confirmamos stock y total final por WhatsApp.</p>
+      </div>
+      <div class="notice__box">
+        <h3>Pastas listas (con salsa) 🍝</h3>
+        <ul>
+          <li><strong>Sorrentinos o Panzottis:</strong> fileto <strong>$12.500</strong> / bolognesa <strong>$13.500</strong></li>
+          <li><strong>Lasaña:</strong> <strong>$8.800</strong></li>
+        </ul>
+        <p class="muted">Podés sumar <strong>Postre artesanal</strong> por <strong>$16.000</strong>.</p>
+      </div>
+    </section>
+
+    <section id="productos" class="section">
+      <div class="section__head">
+        <h2>Productos</h2>
+        <p class="muted">Elegí cantidad. Si aplica, elegí sabores. Después tocá “Enviar pedido por WhatsApp”.</p>
+      </div>
+
+      <div class="filters">
+        <button class="chip chip--active" data-filter="all">Todo</button>
+        <button class="chip" data-filter="Promos">Promos</button>
+        <button class="chip" data-filter="Pastas listas">Pastas</button>
+        <button class="chip" data-filter="Bonus">Bonus</button>
+      </div>
+
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="pedido" class="section">
+      <div class="section__head">
+        <h2>Tu pedido</h2>
+        <p class="muted">Revisá el resumen y envialo por WhatsApp.</p>
+      </div>
+
+      <div class="cart">
+        <div class="cart__panel">
+          <h3>Resumen</h3>
+          <div id="cartEmpty" class="empty">
+            Todavía no agregaste productos. Volvé a <a href="#productos">Productos</a>.
+          </div>
+
+          <ul id="cartList" class="cart__list"></ul>
+
+          <div class="cart__totals">
+            <div class="row">
+              <span>Subtotal</span>
+              <strong id="subtotal">$0</strong>
+            </div>
+            <div class="row muted">
+              <span>Envío</span>
+              <span>Se coordina por WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="cart__actions">
+            <button id="clearBtn" class="btn btn--ghost" type="button">Vaciar</button>
+            <button id="sendBtn" class="btn btn--primary" type="button">Enviar pedido por WhatsApp</button>
+          </div>
+
+          <p class="muted small">
+            Nota: “Panadería congelada” puede ir como <em>consulta</em> (sin precio fijo).
+          </p>
+        </div>
+
+        <div class="cart__panel">
+          <h3>Datos para el pedido</h3>
+          <form id="orderForm" class="form" autocomplete="on">
+            <label>
+              Nombre y apellido
+              <input id="name" type="text" placeholder="Ej: Juan Pérez" />
+            </label>
+
+            <label>
+              Modalidad
+              <div class="radios">
+                <label class="radio">
+                  <input type="radio" name="delivery" value="Envío a domicilio" checked>
+                  <span>Envío a domicilio</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="delivery" value="Retiro">
+                  <span>Retiro</span>
+                </label>
+              </div>
+            </label>
+
+            <label>
+              Dirección / Barrio
+              <input id="address" type="text" placeholder="Ej: Nueva Córdoba, calle..." />
+            </label>
+
+            <label>
+              Aclaraciones (opcional)
+              <textarea id="notes" rows="4" placeholder="Ej: entregar por la tarde, sin timbre, etc."></textarea>
+            </label>
+
+            <div class="muted small">
+              Al enviar, se abre WhatsApp con el mensaje armado. Vos solo confirmás y listo ✅
+            </div>
+          </form>
+
+          <div class="flyer">
+            <img src="assets/flyer.png" alt="Flyer de productos Congelados Docta" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__brand">
+        <img src="assets/logo.png" alt="Logo Congelados Docta" />
+        <div>
+          <strong>Congelados Docta</strong>
+          <div class="muted">Emprendimiento familiar · Córdoba</div>
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <a class="link" id="waLinkBottom" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <span class="muted">© <span id="year"></span></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal de sabores -->
+  <dialog id="flavorDialog" class="dialog">
+    <form method="dialog" class="dialog__card" id="flavorForm">
+      <div class="dialog__head">
+        <div>
+          <strong id="dlgTitle">Elegí sabores</strong>
+          <div class="muted small" id="dlgHint">Podés seleccionar varios.</div>
+        </div>
+        <button class="iconbtn" value="cancel" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="dlgOptions" class="options"></div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" value="cancel" type="button" id="dlgCancel">Cancelar</button>
+        <button class="btn btn--primary" value="default" type="submit" id="dlgSave">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
